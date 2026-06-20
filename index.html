@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A clean, fast JSON Formatter and Validator. Paste your JSON, validate, format, or minify it instantly — no libraries required."
+    />
+    <title>JSON Formatter &amp; Validator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ───────────── PAGE HEADER ───────────── -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">{ }</span>
+          <h1>JSON Formatter &amp; Validator</h1>
+        </div>
+        <p class="tagline">Paste · Validate · Format · Copy</p>
+      </div>
+    </header>
+
+    <!-- ───────────── MAIN CONTENT ───────────── -->
+    <main class="main-container">
+
+      <!-- ── INPUT PANEL ── -->
+      <section class="panel input-panel" aria-labelledby="input-label">
+        <div class="panel-header">
+          <label id="input-label" class="panel-title" for="json-input">
+            Input JSON
+          </label>
+          <button
+            id="btn-clear-input"
+            class="btn btn-ghost btn-sm"
+            title="Clear input area"
+            aria-label="Clear input"
+          >
+            Clear
+          </button>
+        </div>
+
+        <textarea
+          id="json-input"
+          class="code-area"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          placeholder='Paste your JSON here, e.g. {"name":"Alice","age":30}'
+          aria-label="JSON input area"
+        ></textarea>
+
+        <!-- Status + error live below the textarea -->
+        <div id="status-bar" class="status-bar" aria-live="polite">
+          <!-- Populated by script.js -->
+        </div>
+        <div id="error-box" class="error-box" aria-live="assertive">
+          <!-- Populated by script.js -->
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-row" role="group" aria-label="JSON actions">
+          <button
+            id="btn-validate"
+            class="btn btn-primary"
+            title="Check whether the input is valid JSON"
+          >
+            Validate
+          </button>
+          <button
+            id="btn-format"
+            class="btn btn-secondary"
+            title="Format JSON with 2-space indentation"
+          >
+            Format
+          </button>
+          <button
+            id="btn-minify"
+            class="btn btn-secondary"
+            title="Remove all whitespace from JSON"
+          >
+            Minify
+          </button>
+        </div>
+      </section>
+
+      <!-- ── OUTPUT PANEL ── -->
+      <section class="panel output-panel" aria-labelledby="output-label">
+        <div class="panel-header">
+          <label id="output-label" class="panel-title" for="json-output">
+            Output
+          </label>
+          <button
+            id="btn-copy"
+            class="btn btn-ghost btn-sm"
+            title="Copy output to clipboard"
+            aria-label="Copy output"
+          >
+            Copy
+          </button>
+        </div>
+
+        <textarea
+          id="json-output"
+          class="code-area"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          placeholder="Formatted or minified JSON will appear here…"
+          readonly
+          aria-label="JSON output area"
+        ></textarea>
+
+        <!-- Copy success toast -->
+        <div id="copy-toast" class="copy-toast" aria-live="polite">
+          ✅ Copied to clipboard!
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ───────────── FOOTER ───────────── -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-info">
+          <p>
+            Developed by <strong>Harshini V</strong> &mdash;
+            <a href="mailto:harshiniharshi2829@gmail.com" class="footer-link">
+              harshiniharshi2829@gmail.com
+            </a>
+          </p>
+        </div>
+
+        <!-- Mandatory branded button -->
+        <button
+          id="btn-digital-heroes"
+          class="btn btn-brand"
+          onclick="window.open('https://digitalheroesco.com', '_blank', 'noopener,noreferrer')"
+          aria-label="Visit Digital Heroes Co website"
+        >
+          Built for Digital Heroes
+        </button>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
